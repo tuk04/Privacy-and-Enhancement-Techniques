@@ -1,0 +1,5107 @@
+general:
+  bootstrap_end_time: 300
+  stop_time: 360
+  progress: true
+  template_directory: shadow.data.template
+network:
+  use_shortest_path: false
+  graph:
+    type: gml
+    file:
+      path: /home/vma/tornettools/tornet1/conf/atlas_v201801.shadow_v2.gml.xz
+      compression: xz
+hosts:
+  4uthority1:
+    network_node_id: 49
+    ip_addr: 100.0.0.1
+    bandwidth_down: 1000000 kilobit
+    bandwidth_up: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address 4uthority1 --Nickname 4uthority1 --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 1
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 2
+      expected_final_state: running
+  4uthority2:
+    network_node_id: 1640
+    ip_addr: 100.0.0.2
+    bandwidth_down: 1000000 kilobit
+    bandwidth_up: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address 4uthority2 --Nickname 4uthority2 --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 1
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 2
+      expected_final_state: running
+  4uthority3:
+    network_node_id: 327
+    ip_addr: 100.0.0.3
+    bandwidth_down: 1000000 kilobit
+    bandwidth_up: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address 4uthority3 --Nickname 4uthority3 --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 1
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 2
+      expected_final_state: running
+  relay1exitguard:
+    network_node_id: 1601
+    ip_addr: 185.220.102.249
+    bandwidth_down: 295568 kilobit
+    bandwidth_up: 295568 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay1exitguard --Nickname relay1exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay2exitguard:
+    network_node_id: 1517
+    ip_addr: 178.20.55.16
+    bandwidth_down: 225216 kilobit
+    bandwidth_up: 225216 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay2exitguard --Nickname relay2exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay3exitguard:
+    network_node_id: 1371
+    ip_addr: 94.230.208.147
+    bandwidth_down: 265192 kilobit
+    bandwidth_up: 265192 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay3exitguard --Nickname relay3exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay4exitguard:
+    network_node_id: 1669
+    ip_addr: 91.206.27.26
+    bandwidth_down: 216344 kilobit
+    bandwidth_up: 216344 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay4exitguard --Nickname relay4exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay5exitguard:
+    network_node_id: 1343
+    ip_addr: 185.243.218.200
+    bandwidth_down: 144120 kilobit
+    bandwidth_up: 144120 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay5exitguard --Nickname relay5exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay6exitguard:
+    network_node_id: 1601
+    ip_addr: 185.170.114.25
+    bandwidth_down: 99576 kilobit
+    bandwidth_up: 99576 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay6exitguard --Nickname relay6exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay7exitguard:
+    network_node_id: 1020
+    ip_addr: 37.228.129.128
+    bandwidth_down: 77328 kilobit
+    bandwidth_up: 77328 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay7exitguard --Nickname relay7exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay8exitguard:
+    network_node_id: 487
+    ip_addr: 199.249.230.100
+    bandwidth_down: 56896 kilobit
+    bandwidth_up: 56896 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay8exitguard --Nickname relay8exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay9exitguard:
+    network_node_id: 224
+    ip_addr: 74.82.47.194
+    bandwidth_down: 61728 kilobit
+    bandwidth_up: 61728 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay9exitguard --Nickname relay9exitguard --defaults-torrc
+        torrc-defaults -f torrc
+      start_time: 2
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 3
+      expected_final_state: running
+  relay10exit:
+    network_node_id: 1292
+    ip_addr: 109.70.100.12
+    bandwidth_down: 175856 kilobit
+    bandwidth_up: 175856 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay10exit --Nickname relay10exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay11exit:
+    network_node_id: 1854
+    ip_addr: 192.42.116.197
+    bandwidth_down: 186744 kilobit
+    bandwidth_up: 186744 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay11exit --Nickname relay11exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay12exit:
+    network_node_id: 277
+    ip_addr: 23.137.250.188
+    bandwidth_down: 123920 kilobit
+    bandwidth_up: 123920 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay12exit --Nickname relay12exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay13exit:
+    network_node_id: 1292
+    ip_addr: 109.70.100.86
+    bandwidth_down: 173408 kilobit
+    bandwidth_up: 173408 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay13exit --Nickname relay13exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay14exit:
+    network_node_id: 1601
+    ip_addr: 185.220.101.128
+    bandwidth_down: 314624 kilobit
+    bandwidth_up: 314624 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay14exit --Nickname relay14exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay15exit:
+    network_node_id: 277
+    ip_addr: 23.154.177.10
+    bandwidth_down: 97384 kilobit
+    bandwidth_up: 97384 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay15exit --Nickname relay15exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay16exit:
+    network_node_id: 1601
+    ip_addr: 185.220.101.161
+    bandwidth_down: 89408 kilobit
+    bandwidth_up: 89408 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay16exit --Nickname relay16exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay17exit:
+    network_node_id: 1140
+    ip_addr: 185.183.157.127
+    bandwidth_down: 57024 kilobit
+    bandwidth_up: 57024 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay17exit --Nickname relay17exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay18exit:
+    network_node_id: 519
+    ip_addr: 80.241.60.207
+    bandwidth_down: 12432 kilobit
+    bandwidth_up: 12432 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay18exit --Nickname relay18exit --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 3
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 4
+      expected_final_state: running
+  relay19guard:
+    network_node_id: 1526
+    ip_addr: 85.195.230.249
+    bandwidth_down: 771920 kilobit
+    bandwidth_up: 771920 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay19guard --Nickname relay19guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay20guard:
+    network_node_id: 1157
+    ip_addr: 172.106.10.106
+    bandwidth_down: 447640 kilobit
+    bandwidth_up: 447640 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay20guard --Nickname relay20guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay21guard:
+    network_node_id: 277
+    ip_addr: 23.81.66.90
+    bandwidth_down: 270536 kilobit
+    bandwidth_up: 270536 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay21guard --Nickname relay21guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay22guard:
+    network_node_id: 1686
+    ip_addr: 45.145.166.104
+    bandwidth_down: 446784 kilobit
+    bandwidth_up: 446784 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay22guard --Nickname relay22guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay23guard:
+    network_node_id: 2417
+    ip_addr: 107.189.10.70
+    bandwidth_down: 258416 kilobit
+    bandwidth_up: 258416 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay23guard --Nickname relay23guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay24guard:
+    network_node_id: 808
+    ip_addr: 144.168.44.18
+    bandwidth_down: 423080 kilobit
+    bandwidth_up: 423080 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay24guard --Nickname relay24guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay25guard:
+    network_node_id: 1898
+    ip_addr: 46.38.253.161
+    bandwidth_down: 208728 kilobit
+    bandwidth_up: 208728 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay25guard --Nickname relay25guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay26guard:
+    network_node_id: 1993
+    ip_addr: 164.132.207.62
+    bandwidth_down: 183920 kilobit
+    bandwidth_up: 183920 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay26guard --Nickname relay26guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay27guard:
+    network_node_id: 618
+    ip_addr: 178.128.241.183
+    bandwidth_down: 178464 kilobit
+    bandwidth_up: 178464 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay27guard --Nickname relay27guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay28guard:
+    network_node_id: 277
+    ip_addr: 23.108.51.104
+    bandwidth_down: 268800 kilobit
+    bandwidth_up: 268800 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay28guard --Nickname relay28guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay29guard:
+    network_node_id: 1113
+    ip_addr: 46.4.233.104
+    bandwidth_down: 102560 kilobit
+    bandwidth_up: 102560 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay29guard --Nickname relay29guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay30guard:
+    network_node_id: 2235
+    ip_addr: 188.68.56.100
+    bandwidth_down: 126032 kilobit
+    bandwidth_up: 126032 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay30guard --Nickname relay30guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay31guard:
+    network_node_id: 344
+    ip_addr: 185.117.118.31
+    bandwidth_down: 100752 kilobit
+    bandwidth_up: 100752 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay31guard --Nickname relay31guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay32guard:
+    network_node_id: 348
+    ip_addr: 195.169.125.226
+    bandwidth_down: 85016 kilobit
+    bandwidth_up: 85016 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay32guard --Nickname relay32guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay33guard:
+    network_node_id: 1382
+    ip_addr: 81.169.240.47
+    bandwidth_down: 94176 kilobit
+    bandwidth_up: 94176 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay33guard --Nickname relay33guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay34guard:
+    network_node_id: 1294
+    ip_addr: 82.220.38.150
+    bandwidth_down: 70000 kilobit
+    bandwidth_up: 70000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay34guard --Nickname relay34guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay35guard:
+    network_node_id: 2088
+    ip_addr: 46.4.36.182
+    bandwidth_down: 55568 kilobit
+    bandwidth_up: 55568 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay35guard --Nickname relay35guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay36guard:
+    network_node_id: 454
+    ip_addr: 193.42.36.82
+    bandwidth_down: 64360 kilobit
+    bandwidth_up: 64360 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay36guard --Nickname relay36guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay37guard:
+    network_node_id: 1810
+    ip_addr: 185.22.172.106
+    bandwidth_down: 89360 kilobit
+    bandwidth_up: 89360 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay37guard --Nickname relay37guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay38guard:
+    network_node_id: 178
+    ip_addr: 146.190.62.9
+    bandwidth_down: 105872 kilobit
+    bandwidth_up: 105872 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay38guard --Nickname relay38guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay39guard:
+    network_node_id: 2246
+    ip_addr: 91.219.60.67
+    bandwidth_down: 48272 kilobit
+    bandwidth_up: 48272 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay39guard --Nickname relay39guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay40guard:
+    network_node_id: 1822
+    ip_addr: 37.221.66.254
+    bandwidth_down: 51032 kilobit
+    bandwidth_up: 51032 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay40guard --Nickname relay40guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay41guard:
+    network_node_id: 1143
+    ip_addr: 198.98.58.160
+    bandwidth_down: 51640 kilobit
+    bandwidth_up: 51640 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay41guard --Nickname relay41guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay42guard:
+    network_node_id: 14
+    ip_addr: 139.59.92.164
+    bandwidth_down: 84624 kilobit
+    bandwidth_up: 84624 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay42guard --Nickname relay42guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay43guard:
+    network_node_id: 2505
+    ip_addr: 13.39.4.64
+    bandwidth_down: 23744 kilobit
+    bandwidth_up: 23744 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay43guard --Nickname relay43guard --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 4
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 5
+      expected_final_state: running
+  relay44middle:
+    network_node_id: 1196
+    ip_addr: 51.178.82.201
+    bandwidth_down: 224192 kilobit
+    bandwidth_up: 224192 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay44middle --Nickname relay44middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay45middle:
+    network_node_id: 1478
+    ip_addr: 192.145.46.247
+    bandwidth_down: 180128 kilobit
+    bandwidth_up: 180128 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay45middle --Nickname relay45middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay46middle:
+    network_node_id: 1005
+    ip_addr: 87.106.193.56
+    bandwidth_down: 80368 kilobit
+    bandwidth_up: 80368 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay46middle --Nickname relay46middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay47middle:
+    network_node_id: 1259
+    ip_addr: 192.144.37.26
+    bandwidth_down: 78080 kilobit
+    bandwidth_up: 78080 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay47middle --Nickname relay47middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay48middle:
+    network_node_id: 1742
+    ip_addr: 64.4.175.33
+    bandwidth_down: 63104 kilobit
+    bandwidth_up: 63104 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay48middle --Nickname relay48middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay49middle:
+    network_node_id: 341
+    ip_addr: 92.117.21.62
+    bandwidth_down: 28464 kilobit
+    bandwidth_up: 28464 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay49middle --Nickname relay49middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay50middle:
+    network_node_id: 967
+    ip_addr: 88.130.21.100
+    bandwidth_down: 23160 kilobit
+    bandwidth_up: 23160 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay50middle --Nickname relay50middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay51middle:
+    network_node_id: 1904
+    ip_addr: 44.242.33.87
+    bandwidth_down: 58104 kilobit
+    bandwidth_up: 58104 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay51middle --Nickname relay51middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay52middle:
+    network_node_id: 1407
+    ip_addr: 216.232.152.66
+    bandwidth_down: 33784 kilobit
+    bandwidth_up: 33784 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay52middle --Nickname relay52middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay53middle:
+    network_node_id: 694
+    ip_addr: 172.0.47.78
+    bandwidth_down: 39280 kilobit
+    bandwidth_up: 39280 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay53middle --Nickname relay53middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay54middle:
+    network_node_id: 1911
+    ip_addr: 89.182.83.148
+    bandwidth_down: 31304 kilobit
+    bandwidth_up: 31304 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay54middle --Nickname relay54middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay55middle:
+    network_node_id: 23
+    ip_addr: 193.226.78.213
+    bandwidth_down: 23216 kilobit
+    bandwidth_up: 23216 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay55middle --Nickname relay55middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay56middle:
+    network_node_id: 979
+    ip_addr: 208.113.128.32
+    bandwidth_down: 8264 kilobit
+    bandwidth_up: 8264 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay56middle --Nickname relay56middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay57middle:
+    network_node_id: 255
+    ip_addr: 89.150.131.83
+    bandwidth_down: 9008 kilobit
+    bandwidth_up: 9008 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay57middle --Nickname relay57middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay58middle:
+    network_node_id: 1186
+    ip_addr: 84.252.122.189
+    bandwidth_down: 8232 kilobit
+    bandwidth_up: 8232 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay58middle --Nickname relay58middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay59middle:
+    network_node_id: 638
+    ip_addr: 156.57.133.172
+    bandwidth_down: 8728 kilobit
+    bandwidth_up: 8728 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay59middle --Nickname relay59middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay60middle:
+    network_node_id: 1325
+    ip_addr: 185.26.127.24
+    bandwidth_down: 5608 kilobit
+    bandwidth_up: 5608 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay60middle --Nickname relay60middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay61middle:
+    network_node_id: 483
+    ip_addr: 88.99.76.10
+    bandwidth_down: 4440 kilobit
+    bandwidth_up: 4440 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay61middle --Nickname relay61middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay62middle:
+    network_node_id: 1204
+    ip_addr: 88.99.104.83
+    bandwidth_down: 3448 kilobit
+    bandwidth_up: 3448 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay62middle --Nickname relay62middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay63middle:
+    network_node_id: 974
+    ip_addr: 92.27.150.46
+    bandwidth_down: 6496 kilobit
+    bandwidth_up: 6496 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay63middle --Nickname relay63middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay64middle:
+    network_node_id: 1458
+    ip_addr: 184.59.40.139
+    bandwidth_down: 2184 kilobit
+    bandwidth_up: 2184 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay64middle --Nickname relay64middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay65middle:
+    network_node_id: 2219
+    ip_addr: 176.9.50.240
+    bandwidth_down: 920 kilobit
+    bandwidth_up: 920 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay65middle --Nickname relay65middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  relay66middle:
+    network_node_id: 1430
+    ip_addr: 212.192.31.95
+    bandwidth_down: 608 kilobit
+    bandwidth_up: 608 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay66middle --Nickname relay66middle --defaults-torrc torrc-defaults
+        -f torrc
+      start_time: 5
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 6
+      expected_final_state: running
+  server1exit:
+    network_node_id: 358
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server2exit:
+    network_node_id: 336
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server3exit:
+    network_node_id: 887
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server4exit:
+    network_node_id: 373
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server5exit:
+    network_node_id: 2283
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server6exit:
+    network_node_id: 348
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server7exit:
+    network_node_id: 335
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server8exit:
+    network_node_id: 1231
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server9exit:
+    network_node_id: 1949
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server10exit:
+    network_node_id: 1877
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  server11onionservice:
+    network_node_id: 2282
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server12onionservice:
+    network_node_id: 97
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server13onionservice:
+    network_node_id: 721
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server14onionservice:
+    network_node_id: 256
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server15onionservice:
+    network_node_id: 1662
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server16onionservice:
+    network_node_id: 74
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server17onionservice:
+    network_node_id: 8
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server18onionservice:
+    network_node_id: 452
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server19onionservice:
+    network_node_id: 1072
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  server20onionservice:
+    network_node_id: 299
+    bandwidth_up: 100000000 kilobit
+    bandwidth_down: 100000000 kilobit
+    processes:
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-server.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+      environment:
+        TGENIP: 127.0.0.1
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      start_time: 240
+      expected_final_state: running
+  perfclient1onionservice:
+    network_node_id: 2359
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: ../../../conf/tgen-perf-hs.tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient1exit:
+    network_node_id: 1524
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient2exit:
+    network_node_id: 1263
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient3exit:
+    network_node_id: 12
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient4exit:
+    network_node_id: 2390
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient5exit:
+    network_node_id: 2183
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient6exit:
+    network_node_id: 2128
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient7exit:
+    network_node_id: 1327
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient8exit:
+    network_node_id: 852
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient9exit:
+    network_node_id: 2448
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient10exit:
+    network_node_id: 554
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient11exit:
+    network_node_id: 1020
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient12exit:
+    network_node_id: 1877
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient13exit:
+    network_node_id: 471
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient14exit:
+    network_node_id: 2407
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient15exit:
+    network_node_id: 1930
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient16exit:
+    network_node_id: 919
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient17exit:
+    network_node_id: 2265
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient18exit:
+    network_node_id: 623
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient19exit:
+    network_node_id: 2106
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient20exit:
+    network_node_id: 1405
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient21exit:
+    network_node_id: 1093
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient22exit:
+    network_node_id: 132
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient23exit:
+    network_node_id: 2201
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient24exit:
+    network_node_id: 453
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient25exit:
+    network_node_id: 2379
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient26exit:
+    network_node_id: 180
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient27exit:
+    network_node_id: 336
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient28exit:
+    network_node_id: 2037
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient29exit:
+    network_node_id: 1946
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient30exit:
+    network_node_id: 2337
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient31exit:
+    network_node_id: 1135
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient32exit:
+    network_node_id: 1618
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient33exit:
+    network_node_id: 1279
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient34exit:
+    network_node_id: 2388
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient35exit:
+    network_node_id: 646
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient36exit:
+    network_node_id: 1205
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient37exit:
+    network_node_id: 1412
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient38exit:
+    network_node_id: 975
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient39exit:
+    network_node_id: 2227
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient40exit:
+    network_node_id: 1933
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient41exit:
+    network_node_id: 663
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient42exit:
+    network_node_id: 679
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient43exit:
+    network_node_id: 453
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient44exit:
+    network_node_id: 1674
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient45exit:
+    network_node_id: 63
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient46exit:
+    network_node_id: 804
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient47exit:
+    network_node_id: 1242
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient48exit:
+    network_node_id: 1734
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient49exit:
+    network_node_id: 675
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient50exit:
+    network_node_id: 832
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient51exit:
+    network_node_id: 236
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient52exit:
+    network_node_id: 1169
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient53exit:
+    network_node_id: 235
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient54exit:
+    network_node_id: 931
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient55exit:
+    network_node_id: 2363
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient56exit:
+    network_node_id: 384
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient57exit:
+    network_node_id: 321
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient58exit:
+    network_node_id: 354
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient59exit:
+    network_node_id: 1263
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient60exit:
+    network_node_id: 774
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient61exit:
+    network_node_id: 1073
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient62exit:
+    network_node_id: 879
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient63exit:
+    network_node_id: 934
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient64exit:
+    network_node_id: 340
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient65exit:
+    network_node_id: 2144
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient66exit:
+    network_node_id: 754
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient67exit:
+    network_node_id: 981
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient68exit:
+    network_node_id: 1702
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient69exit:
+    network_node_id: 615
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient70exit:
+    network_node_id: 2431
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient71exit:
+    network_node_id: 2445
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient72exit:
+    network_node_id: 1739
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient73exit:
+    network_node_id: 1251
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient74exit:
+    network_node_id: 452
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient75exit:
+    network_node_id: 100
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient76exit:
+    network_node_id: 119
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient77exit:
+    network_node_id: 47
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient78exit:
+    network_node_id: 1650
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient79exit:
+    network_node_id: 2050
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient80exit:
+    network_node_id: 1443
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient81exit:
+    network_node_id: 672
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient82exit:
+    network_node_id: 1210
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient83exit:
+    network_node_id: 548
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient84exit:
+    network_node_id: 595
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient85exit:
+    network_node_id: 1838
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient86exit:
+    network_node_id: 1619
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient87exit:
+    network_node_id: 2358
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient88exit:
+    network_node_id: 2416
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient89exit:
+    network_node_id: 1113
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient90exit:
+    network_node_id: 272
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient91exit:
+    network_node_id: 408
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient92exit:
+    network_node_id: 27
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient93exit:
+    network_node_id: 1647
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient94exit:
+    network_node_id: 21
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient95exit:
+    network_node_id: 415
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient96exit:
+    network_node_id: 322
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient97exit:
+    network_node_id: 1839
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient98exit:
+    network_node_id: 814
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient99exit:
+    network_node_id: 1128
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient100exit:
+    network_node_id: 433
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient101onionservice:
+    network_node_id: 375
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient102onionservice:
+    network_node_id: 456
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient103onionservice:
+    network_node_id: 1628
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient104onionservice:
+    network_node_id: 1877
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient105onionservice:
+    network_node_id: 646
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient106onionservice:
+    network_node_id: 761
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient107onionservice:
+    network_node_id: 1090
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient108onionservice:
+    network_node_id: 1033
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient109onionservice:
+    network_node_id: 2395
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient110onionservice:
+    network_node_id: 1856
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient111onionservice:
+    network_node_id: 953
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient112onionservice:
+    network_node_id: 1020
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient113onionservice:
+    network_node_id: 271
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient114onionservice:
+    network_node_id: 2225
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient115onionservice:
+    network_node_id: 1303
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient116onionservice:
+    network_node_id: 2008
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient117onionservice:
+    network_node_id: 2163
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient118onionservice:
+    network_node_id: 1826
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient119onionservice:
+    network_node_id: 1575
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient120onionservice:
+    network_node_id: 2432
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient121onionservice:
+    network_node_id: 586
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient122onionservice:
+    network_node_id: 2072
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient123onionservice:
+    network_node_id: 1820
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient124onionservice:
+    network_node_id: 1467
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient125onionservice:
+    network_node_id: 1402
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient126onionservice:
+    network_node_id: 570
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient127onionservice:
+    network_node_id: 2376
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient128onionservice:
+    network_node_id: 324
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient129onionservice:
+    network_node_id: 1069
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient130onionservice:
+    network_node_id: 2126
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient131onionservice:
+    network_node_id: 686
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient132onionservice:
+    network_node_id: 1983
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient133onionservice:
+    network_node_id: 761
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient134onionservice:
+    network_node_id: 1818
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient135onionservice:
+    network_node_id: 1300
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient136onionservice:
+    network_node_id: 1834
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient137onionservice:
+    network_node_id: 1127
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient138onionservice:
+    network_node_id: 1643
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient139onionservice:
+    network_node_id: 577
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient140onionservice:
+    network_node_id: 1640
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient141onionservice:
+    network_node_id: 574
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient142onionservice:
+    network_node_id: 1345
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient143onionservice:
+    network_node_id: 1470
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient144onionservice:
+    network_node_id: 2503
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient145onionservice:
+    network_node_id: 1465
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient146onionservice:
+    network_node_id: 2326
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient147onionservice:
+    network_node_id: 1442
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient148onionservice:
+    network_node_id: 38
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient149onionservice:
+    network_node_id: 1148
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient150onionservice:
+    network_node_id: 939
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient151onionservice:
+    network_node_id: 934
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient152onionservice:
+    network_node_id: 1206
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient153onionservice:
+    network_node_id: 424
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient154onionservice:
+    network_node_id: 1390
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient155onionservice:
+    network_node_id: 47
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient156onionservice:
+    network_node_id: 2397
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient157onionservice:
+    network_node_id: 355
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient158onionservice:
+    network_node_id: 1295
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient159onionservice:
+    network_node_id: 2344
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient160onionservice:
+    network_node_id: 2005
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient161onionservice:
+    network_node_id: 1877
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient162onionservice:
+    network_node_id: 84
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient163onionservice:
+    network_node_id: 1010
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient164onionservice:
+    network_node_id: 1222
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient165onionservice:
+    network_node_id: 646
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient166onionservice:
+    network_node_id: 624
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient167onionservice:
+    network_node_id: 1536
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient168onionservice:
+    network_node_id: 1027
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient169onionservice:
+    network_node_id: 680
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient170onionservice:
+    network_node_id: 1157
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient171onionservice:
+    network_node_id: 1856
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient172onionservice:
+    network_node_id: 1991
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient173onionservice:
+    network_node_id: 995
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient174onionservice:
+    network_node_id: 498
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient175onionservice:
+    network_node_id: 1739
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient176onionservice:
+    network_node_id: 1184
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient177onionservice:
+    network_node_id: 2207
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient178onionservice:
+    network_node_id: 1053
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient179onionservice:
+    network_node_id: 820
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient180onionservice:
+    network_node_id: 261
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient181onionservice:
+    network_node_id: 2197
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient182onionservice:
+    network_node_id: 107
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient183onionservice:
+    network_node_id: 1263
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient184onionservice:
+    network_node_id: 470
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient185onionservice:
+    network_node_id: 810
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient186onionservice:
+    network_node_id: 1787
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient187onionservice:
+    network_node_id: 2468
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient188onionservice:
+    network_node_id: 2170
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient189onionservice:
+    network_node_id: 700
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient190onionservice:
+    network_node_id: 2021
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient191onionservice:
+    network_node_id: 1724
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient192onionservice:
+    network_node_id: 837
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient193onionservice:
+    network_node_id: 1816
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient194onionservice:
+    network_node_id: 401
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient195onionservice:
+    network_node_id: 1011
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient196onionservice:
+    network_node_id: 1416
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient197onionservice:
+    network_node_id: 189
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient198onionservice:
+    network_node_id: 2154
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient199onionservice:
+    network_node_id: 1102
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running
+  markovclient200onionservice:
+    network_node_id: 700
+    bandwidth_up: 1000000 kilobit
+    bandwidth_down: 1000000 kilobit
+    processes:
+    - path: /usr/local/bin/tor
+      args: --defaults-torrc torrc-defaults -f torrc
+      environment:
+        OPENBLAS_NUM_THREADS: '1'
+      start_time: 240
+      expected_final_state: running
+    - path: /usr/local/bin/oniontrace
+      args: Mode=log TorControlPort=9051 LogLevel=info Events=BW,CIRC
+      start_time: 241
+      expected_final_state: running
+    - path: /usr/local/bin/tgen
+      args: tgenrc.graphml
+      start_time: 300
+      expected_final_state: running

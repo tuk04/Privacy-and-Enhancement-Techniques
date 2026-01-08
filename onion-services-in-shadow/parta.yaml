@@ -1,0 +1,152 @@
+general:
+  stop_time: 30 min
+network:
+  graph:
+    type: gml
+    inline: |
+      graph [
+        directed 0
+        node [
+          id 0
+          host_bandwidth_down "1 Gbit"
+          host_bandwidth_up "1 Gbit"
+        ]
+        edge [
+          source 0
+          target 0
+          latency "50 ms"
+          jitter "0 ms"
+          packet_loss 0.0
+        ]
+      ]
+hosts:
+  fileserver:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tgen
+      environment: "OPENBLAS_NUM_THREADS=1"
+      args: ../../../conf/tgen.server.graphml.xml
+      start_time: 1
+  4uthority:
+    network_node_id: 0
+    ip_addr: 100.0.0.1
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address 4uthority --Nickname 4uthority
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 1
+  guard1:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address guard1 --Nickname guard1
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  guard2:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address guard2 --Nickname guard2
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  guard3:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address guard3 --Nickname guard3
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  guard4:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address guard4 --Nickname guard4
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  exit1:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address exit1 --Nickname exit1
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  exit2:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address exit2 --Nickname exit2
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  exit3:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address exit3 --Nickname exit3
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  exit4:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address exit4 --Nickname exit4
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  relay1:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay1 --Nickname relay1
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  relay2:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay2 --Nickname relay2
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  relay3:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay3 --Nickname relay3
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  relay4:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address relay4 --Nickname relay4
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 60
+  client:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tgen
+      environment: "OPENBLAS_NUM_THREADS=1"
+      args: ../../../conf/tgen.client.graphml.xml
+      start_time: 600
+  torclient:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address torclient --Nickname torclient
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 900
+    - path: /usr/local/bin/tgen
+      environment: "OPENBLAS_NUM_THREADS=1"
+      args: ../../../conf/tgen.torclient.graphml.xml
+      start_time: 1500
+  hiddenservice:
+    network_node_id: 0
+    processes:
+    - path: /usr/local/bin/tor
+      args: --Address hiddenservice --Nickname torclient
+            --defaults-torrc torrc-defaults -f torrc
+      start_time: 900
+    - path: /usr/local/bin/tgen
+      environment: "OPENBLAS_NUM_THREADS=1"
+      args: ../../../conf/tgen.server.graphml.xml
+      start_time: 1000
+ 
+
